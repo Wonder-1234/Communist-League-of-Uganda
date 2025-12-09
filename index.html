@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Communist League of Uganda</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== CSS VARIABLES ===== */
+        :root {
+            --primary-red: #991b1b;
+            --light-red: #fef2f2;
+            --dark-red: #7f1d1d;
+            --gold: #d4af37;
+            --gold-light: #f8f3e6;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --white: #ffffff;
+            --gray-light: #f9fafb;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --gradient: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+            --gradient-gold: linear-gradient(135deg, var(--gold) 0%, #b8941f 100%);
+            --transition: all 0.3s ease;
+            --border-radius: 0.5rem;
+        }
+
+        /* ===== BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--gray-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            background: var(--gradient);
+            color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-hidden {
+            transform: translateY(-100%);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 4rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo {
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary-red);
+            box-shadow: var(--shadow);
+        }
+
+        .logo-img {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            border: 2px solid var(--white);
+        }
+
+        .org-name {
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        .desktop-nav {
+            display: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            color: var(--white);
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.25rem;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-menu-btn {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-menu {
+            display: none;
+            padding: 1rem 0;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-nav-link {
+            display: block;
+            padding: 0.75rem 1rem;
+            transition: var(--transition);
+            cursor: pointer;
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 0.25rem;
+        }
+
+        .mobile-nav-link:hover {
+            background-color: var(--dark-red);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        main {
+            min-height: calc(100vh - 12rem);
+        }
+
+        .page-section {
+            padding: 3rem 0;
+        }
+
+        /* ===== HOME PAGE ===== */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-logo {
+            width: 10rem;
+            height: 10rem;
+            background: var(--gradient);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 4px solid var(--white);
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: var(--primary-red);
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            max-width: 48rem;
+            margin: 0 auto;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            background-color: var(--white);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 3rem;
+            height: 3rem;
+            color: var(--primary-red);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+        }
+
+        .member-banner {
+            background-color: var(--light-red);
+            border: 2px solid #fecaca;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .member-banner p {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--primary-red);
+        }
+
+        /* ===== ABOUT PAGE ===== */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .about-text {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .mission-section {
+            background-color: var(--light-red);
+            border-radius: 0.5rem;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .mission-section h2 {
+            color: var(--primary-red);
+            margin-bottom: 1rem;
+        }
+
+        /* ===== READING LIST PAGE ===== */
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.25rem;
+            color: var(--primary-red);
+            margin-bottom: 1rem;
+        }
+
+        .search-download {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .search-container {
+            position: relative;
+            flex: 1;
+            max-width: 24rem;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 0.75rem 0.75rem 2.5rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-red);
+            box-shadow: 0 0 0 3px rgba(153, 27, 27, 0.1);
+        }
+
+        .reading-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .book-card {
+            background-color: var(--white);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .book-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .book-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary-red);
+            margin-bottom: 0.5rem;
+        }
+
+        .book-author {
+            font-size: 1.125rem;
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+            font-style: italic;
+        }
+
+        .book-description {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .book-details {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .book-details h4 {
+            color: var(--primary-red);
+            margin-bottom: 0.5rem;
+        }
+
+        .book-details ul {
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .book-details li {
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .member-badge {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--light-red);
+            color: var(--primary-red);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .badge:hover {
+            background-color: var(--primary-red);
+            color: var(--white);
+        }
+
+        .pdf-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .pdf-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--light-red);
+            color: var(--primary-red);
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: var(--transition);
+        }
+
+        .pdf-link:hover {
+            background-color: var(--primary-red);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .study-group-cta {
+            background-color: var(--light-red);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .study-group-cta h3 {
+            color: var(--primary-red);
+            margin-bottom: 1rem;
+        }
+
+        /* ===== CONTACT PAGE ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            border-color: var(--primary-red);
+            box-shadow: 0 0 0 3px rgba(153, 27, 27, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 8rem;
+        }
+
+        .send-btn {
+            background: var(--gradient);
+            color: var(--white);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            width: fit-content;
+            font-weight: 600;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(153, 27, 27, 0.3);
+        }
+
+        .contact-info h3, .social-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-red);
+        }
+
+        .contact-details {
+            margin-bottom: 2rem;
+        }
+
+        .contact-details p {
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .contact-link {
+            color: var(--primary-red);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-link:hover {
+            color: var(--dark-red);
+            text-decoration: underline;
+        }
+
+        .location-link {
+            cursor: pointer;
+            color: var(--primary-red);
+            transition: var(--transition);
+        }
+
+        .location-link:hover {
+            color: var(--dark-red);
+            text-decoration: underline;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            color: var(--primary-red);
+            transition: var(--transition);
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            background-color: var(--light-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-link:hover {
+            color: var(--white);
+            background: var(--gradient);
+            transform: translateY(-2px);
+        }
+
+        /* ===== PROFESSIONAL DONATION BUTTONS ===== */
+        .donate-section {
+            background: linear-gradient(135deg, var(--gold-light) 0%, #fff8e1 100%);
+            border: 2px solid var(--gold);
+            border-radius: 0.75rem;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .donate-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .donate-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .donate-section h3 {
+            color: #8b6b00;
+            margin-bottom: 1rem;
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+
+        .donate-section p {
+            color: #5d4a00;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .donate-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .donate-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1.25rem 2rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .donate-btn-primary {
+            background: var(--gradient-gold);
+            color: white;
+            border: 2px solid var(--gold);
+        }
+
+        .donate-btn-secondary {
+            background: white;
+            color: #8b6b00;
+            border: 2px solid var(--gold);
+        }
+
+        .donate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .donate-btn-primary:hover {
+            background: linear-gradient(135deg, #b8941f 0%, #a07c17 100%);
+        }
+
+        .donate-btn-secondary:hover {
+            background: var(--gold-light);
+        }
+
+        .donate-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+
+        .donate-btn:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(20, 20);
+                opacity: 0;
+            }
+        }
+
+        .donation-amounts {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .amount-btn {
+            padding: 1rem;
+            border: 2px solid var(--gold);
+            border-radius: 0.5rem;
+            background: white;
+            color: #8b6b00;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .amount-btn:hover {
+            background: var(--gradient-gold);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .amount-btn.active {
+            background: var(--gradient-gold);
+            color: white;
+            border-color: #a07c17;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #111827;
+            color: var(--white);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            padding: 2rem 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section p {
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.25rem;
+        }
+
+        .footer-links a, .footer-links button {
+            color: #9ca3af;
+            font-size: 0.875rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover, .footer-links button:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding-top: 1rem;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        /* ===== TOAST NOTIFICATION ===== */
+        .toast {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            background-color: var(--white);
+            color: var(--text-dark);
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: var(--transition);
+            max-width: 350px;
+        }
+
+        .toast.success {
+            border-left: 4px solid #10b981;
+        }
+
+        .toast.error {
+            border-left: 4px solid #ef4444;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (min-width: 768px) {
+            .desktop-nav {
+                display: flex;
+            }
+           
+            .mobile-menu-btn {
+                display: none;
+            }
+           
+            .features {
+                grid-template-columns: repeat(3, 1fr);
+            }
+           
+            .search-download {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+           
+            .contact-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+           
+            .about-content {
+                grid-template-columns: 1fr 1fr;
+            }
+           
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .donate-buttons {
+                flex-direction: row;
+            }
+
+            .donation-amounts {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="mainNav">
+        <div class="container nav-container">
+            <div class="logo-container">
+                <img src="2.jpg" alt="Communist League of Uganda Logo" class="logo-img">
+                <div class="org-name">Communist League of Uganda</div>
+            </div>
+           
+            <div class="desktop-nav">
+                <div class="nav-links">
+                    <a class="nav-link" onclick="setCurrentPage('home')">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                    <a class="nav-link" onclick="setCurrentPage('about')">
+                        <i class="fas fa-info-circle"></i> About
+                    </a>
+                    <a class="nav-link" onclick="setCurrentPage('reading')">
+                        <i class="fas fa-book-open"></i> Reading List
+                    </a>
+                    <a class="nav-link" onclick="setCurrentPage('contact')">
+                        <i class="fas fa-envelope"></i> Contact
+                    </a>
+                </div>
+            </div>
+           
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+       
+        <div class="mobile-menu" id="mobileMenu">
+            <a class="mobile-nav-link" onclick="setCurrentPage('home', true); toggleMobileMenu();">Home</a>
+            <a class="mobile-nav-link" onclick="setCurrentPage('about', true); toggleMobileMenu();">About</a>
+            <a class="mobile-nav-link" onclick="setCurrentPage('reading', true); toggleMobileMenu();">Reading List</a>
+            <a class="mobile-nav-link" onclick="setCurrentPage('contact', true); toggleMobileMenu();">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Page -->
+        <section id="homePage" class="page-section">
+            <div class="container">
+                <div class="hero">
+                    <div class="hero-content">
+                        <div class="hero-logo">
+                            <img src="2.jpg" alt="Communist League of Uganda Logo" class="hero-img">
+                        </div>
+                        <h1>Communist League of Uganda</h1>
+                        <p>Building revolutionary consciousness through education, organization, and action.</p>
+                    </div>
+                </div>
+               
+                <div class="features">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-book-open fa-2x"></i>
+                        </div>
+                        <h3>Education</h3>
+                        <p>Study circles, reading groups, and distributed literature for political education.</p>
+                    </div>
+                   
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-hands-helping fa-2x"></i>
+                        </div>
+                        <h3>Mutual Aid</h3>
+                        <p>Food drives, medical support, and community solidarity work for collective welfare.</p>
+                    </div>
+                   
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-fist-raised fa-2x"></i>
+                        </div>
+                        <h3>Organizing</h3>
+                        <p>Workplace and campus organizing for collective power and workers' rights.</p>
+                    </div>
+                </div>
+               
+                <!-- Professional Donation Section -->
+                <div class="donate-section">
+                    <div class="donate-content">
+                        <h3>Support Our Revolutionary Work</h3>
+                        <p>Your donations help us run community programs, organize study circles, distribute literature, and support comrades in need. Every contribution fuels our struggle for a better world.</p>
+                        
+                        <div class="donate-buttons">
+                            <a href="https://www.paypal.com/paypalme/hubaibtwalha" class="donate-btn donate-btn-primary" target="_blank">
+                                <i class="fab fa-paypal"></i> Donate via PayPal
+                            </a>
+                            <button class="donate-btn donate-btn-secondary" onclick="donateCustomAmount()">
+                                <i class="fas fa-hand-holding-usd"></i> Custom Amount
+                            </button>
+                        </div>
+                        
+                        <div class="donation-amounts">
+                            <button class="amount-btn" onclick="donateAmount(10)">$10</button>
+                            <button class="amount-btn" onclick="donateAmount(25)">$25</button>
+                            <button class="amount-btn" onclick="donateAmount(50)">$50</button>
+                            <button class="amount-btn" onclick="donateAmount(100)">$100</button>
+                        </div>
+                    </div>
+                </div>
+               
+                <div class="member-banner">
+                    <p>Welcome to the Communist League of Uganda! Join us in the struggle for a better world.</p>
+                    <button class="send-btn" onclick="setCurrentPage('contact')" style="margin-top: 1rem;">
+                        <i class="fas fa-user-plus"></i> Join Our Movement
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Page -->
+        <section id="aboutPage" class="page-section" style="display: none;">
+            <div class="container">
+                <h1 class="page-header">About Us</h1>
+               
+                <div class="about-content">
+                    <div>
+                        <div class="about-text">
+                            <p>We are a grassroots political organization working to advance workers' rights, social ownership, and liberation from imperialism. Our work includes political education, community programs, mutual aid drives, and peaceful organizing.</p>
+                           
+                            <p>We welcome comrades for study groups, volunteering, and mutual aid. Our activities are centered around building collective power and creating sustainable alternatives to capitalist exploitation.</p>
+                           
+                            <p>The Communist League of Uganda operates on the principles of democratic centralism, international solidarity, and the scientific analysis of society through Marxist theory.</p>
+                        </div>
+                    </div>
+                   
+                    <div class="mission-section">
+                        <h2>Our Mission</h2>
+                        <p>To build a mass movement for socialism in Uganda through education, organization, and direct action. We aim to:</p>
+                        <ul style="margin-top: 1rem; padding-left: 1.5rem;">
+                            <li>Advance workers' rights and social ownership</li>
+                            <li>Provide political education through study circles</li>
+                            <li>Organize mutual aid and community support programs</li>
+                            <li>Build international solidarity with liberation movements</li>
+                            <li>Challenge imperialism and neocolonial exploitation</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Donation Section on About Page -->
+                <div class="donate-section">
+                    <div class="donate-content">
+                        <h3>Fund Our Movement</h3>
+                        <p>Your financial support enables our educational programs, community organizing, and mutual aid initiatives. Stand with us in the struggle for social justice.</p>
+                        
+                        <div class="donate-buttons">
+                            <a href="https://www.paypal.com/paypalme/hubaibtwalha" class="donate-btn donate-btn-primary" target="_blank">
+                                <i class="fas fa-hand-holding-usd"></i> Make a Donation
+                            </a>
+                            <button class="donate-btn donate-btn-secondary" onclick="setCurrentPage('contact')">
+                                <i class="fas fa-handshake"></i> Become a Sustainer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reading List Page -->
+        <section id="readingPage" class="page-section" style="display: none;">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Reading List & Study Materials</h1>
+                    <div class="search-download">
+                        <div class="search-container">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" class="search-input" placeholder="Search by title or author..." onkeyup="filterReadingList()" id="searchInput">
+                        </div>
+                    </div>
+                </div>
+               
+                <div class="reading-list" id="readingList">
+                    <!-- Reading list items will be populated by JavaScript -->
+                </div>
+               
+                <div class="study-group-cta">
+                    <h3>Join a Study Group</h3>
+                    <p>Connect with comrades for collective study and discussion of these works. Contact us to join an existing study circle or start a new one in your community.</p>
+                    <button class="send-btn" onclick="setCurrentPage('contact')" style="margin-top: 1rem;">
+                        <i class="fas fa-users"></i> Join a Study Group
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contactPage" class="page-section" style="display: none;">
+            <div class="container">
+                <h1 class="page-header">Contact Us</h1>
+               
+                <div class="contact-grid">
+                    <div>
+                        <h2>Get in Touch</h2>
+                        <form class="contact-form" onsubmit="handleContactSubmit(event)">
+                            <input type="text" class="form-input" placeholder="Your Name" id="contactName" required>
+                            <input type="email" class="form-input" placeholder="Your Email" id="contactEmail" required>
+                            <textarea class="form-textarea" placeholder="Your Message" id="contactMessage" required></textarea>
+                            <button type="submit" class="send-btn" id="contactSubmitBtn">
+                                <i class="fas fa-paper-plane"></i> Send Message
+                            </button>
+                        </form>
+                    </div>
+                   
+                    <div>
+                        <div class="contact-info">
+                            <h3>Contact Information</h3>
+                            <div class="contact-details">
+                                <p>Email: <a href="mailto:africacommunist1@gmail.com" class="contact-link">africacommunist1@gmail.com</a></p>
+                                <p>Phone: <a href="tel:+256700400040" class="contact-link">+256 700 400040</a></p>
+                                <p>Address: <span class="location-link" onclick="openLocation()">Kampala, Uganda</span></p>
+                                <p><i class="fas fa-map-marker-alt"></i> <small>Click on address to view location on Google Maps</small></p>
+                            </div>
+                        </div>
+                       
+                        <div class="social-info">
+                            <h3>Follow & Connect With Us</h3>
+                            <div class="social-links">
+                                <a href="https://www.instagram.com/comradesoftheeast" class="social-link" target="_blank" title="Instagram">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="https://chat.whatsapp.com/Hxq1JFPquPO1PK8tzPjpPt" class="social-link" target="_blank" title="WhatsApp Group">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                                <a href="https://discord.gg/jVkJZEAFY" class="social-link" target="_blank" title="Discord">
+                                    <i class="fab fa-discord"></i>
+                                </a>
+                                <a href="https://youtube.com/@communistleagueofugandaclu" class="social-link" target="_blank" title="YouTube">
+                                    <i class="fab fa-youtube"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Donation Section on Contact Page -->
+                        <div class="donate-section" style="margin-top: 2rem;">
+                            <div class="donate-content">
+                                <h3>Support Our Work</h3>
+                                <p>Donations help us run community programs, buy books for study circles, and support comrades in need. Any amount helps our organizing efforts.</p>
+                                <div class="donate-buttons">
+                                    <a href="https://www.paypal.com/paypalme/hubaibtwalha" class="donate-btn donate-btn-primary" target="_blank">
+                                        <i class="fab fa-paypal"></i> Donate Now
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-grid">
+                    <div class="footer-section">
+                        <h3>Communist League of Uganda</h3>
+                        <p>Building revolutionary consciousness in Uganda and beyond through education, mutual aid, and organizing.</p>
+                    </div>
+                   
+                    <div class="footer-section">
+                        <h4>Quick Links</h4>
+                        <ul class="footer-links">
+                            <li><a onclick="setCurrentPage('home')">Home</a></li>
+                            <li><a onclick="setCurrentPage('about')">About</a></li>
+                            <li><a onclick="setCurrentPage('reading')">Reading List</a></li>
+                            <li><a onclick="setCurrentPage('contact')">Contact</a></li>
+                        </ul>
+                    </div>
+                   
+                    <div class="footer-section">
+                        <h4>Support Our Work</h4>
+                        <a href="https://www.paypal.com/paypalme/hubaibtwalha" class="donate-btn donate-btn-primary" target="_blank" style="font-size: 0.875rem; padding: 0.75rem 1.25rem; display: inline-flex;">
+                            <i class="fab fa-paypal"></i> Donate Now
+                        </a>
+                    </div>
+                </div>
+               
+                <div class="footer-bottom">
+                    © 2025 Communist League of Uganda. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // PDF Documents Database - Updated with actual filenames
+        const PDF_DOCUMENTS = {
+            'C05': 'C05-The-State-and-Revolution-8th-Printing.pdf',
+            'C20': 'C20-Two-Tactics-Lenin-1st-Printing.pdf', 
+            'C27': 'C27-The-Proletarian-Revolution-and-the-Renegade-Kautsky-2nd-Printing.pdf',
+            'C28': 'C28-Marxism-and-the-National-and-Colonial-Question-4th-Printing.pdf'
+        };
+
+        // External PDF URLs for online reading
+        const EXTERNAL_PDF_URLS = {
+            'The State and Revolution': 'https://www.marxists.org/archive/lenin/works/1917/staterev/index.htm',
+            'Two Tactics of Social-Democracy in the Democratic Revolution': 'https://www.marxists.org/archive/lenin/works/1905/tactics/index.htm',
+            'The Proletarian Revolution and the Renegade Kautsky': 'https://www.marxists.org/archive/lenin/works/1918/prrk/index.htm',
+            'Marxism and the National and Colonial Question': 'https://www.marxists.org/reference/archive/stalin/works/1934/x01/index.htm'
+        };
+
+        // Reading list data with enhanced information
+        const READING_LIST = [
+            {
+                id: 'C05',
+                title: 'The State and Revolution',
+                author: 'Vladimir Lenin',
+                description: 'Written in 1917 on the eve of the October Revolution, this work develops Marxist theory on the state and the transition to communism.',
+                keyConcepts: [
+                    'The state as an instrument of class rule',
+                    'Dictatorship of the proletariat',
+                    'Withering away of the state',
+                    'Critique of opportunism and reformism',
+                    'Necessity of revolutionary violence'
+                ],
+                historicalContext: 'Written during the Russian Revolution, this work guided the Bolshevik strategy for seizing and maintaining state power.',
+                significance: 'Became the theoretical foundation for Leninist state theory and influenced revolutionary movements throughout the 20th century.'
+            },
+            {
+                id: 'C20',
+                title: 'Two Tactics of Social-Democracy in the Democratic Revolution',
+                author: 'V. I. Lenin',
+                description: 'Written in 1905, this pamphlet discusses the tactics of the Russian Social-Democrats in the bourgeois-democratic revolution against tsarism.',
+                keyConcepts: [
+                    'Distinction between Bolshevik and Menshevik tactics',
+                    'Revolutionary-democratic dictatorship of the proletariat and peasantry',
+                    'Role of the peasantry in the revolution',
+                    'Critique of opportunism in the workers\' movement',
+                    'Necessity of armed uprising'
+                ],
+                historicalContext: 'Written in the midst of the 1905 Russian Revolution, following the split in the Russian Social-Democratic Labour Party.',
+                significance: 'Established the tactical line for the Bolsheviks in democratic revolutions, influencing later revolutionary strategies in semi-feudal countries.'
+            },
+            {
+                id: 'C27',
+                title: 'The Proletarian Revolution and the Renegade Kautsky',
+                author: 'V.I. Lenin',
+                description: 'Published in 1918, this work is Lenin\'s response to Karl Kautsky\'s criticisms of the Bolshevik Revolution and the dictatorship of the proletariat.',
+                keyConcepts: [
+                    'Dictatorship of the proletariat as true democracy',
+                    'Soviets as superior form of democratic organization',
+                    'Critique of "pure democracy" under capitalism',
+                    'Necessity of suppressing the bourgeoisie',
+                    'International significance of the October Revolution'
+                ],
+                historicalContext: 'Written shortly after the October Revolution, during the Russian Civil War, in response to Kautsky\'s pamphlet "The Dictatorship of the Proletariat".',
+                significance: 'Defended the Bolshevik practice against revisionist criticisms, clarifying the Marxist theory of the state and revolution.'
+            },
+            {
+                id: 'C28',
+                title: 'Marxism and the National and Colonial Question',
+                author: 'Joseph Stalin',
+                description: 'A collection of articles and speeches from 1912-1934 addressing the national question from a Marxist perspective, with particular focus on colonial oppression.',
+                keyConcepts: [
+                    'Definition of a nation: common language, territory, economy, culture',
+                    'Right of nations to self-determination',
+                    'National oppression as feature of imperialism',
+                    'Federation as solution in multi-national states',
+                    'Link between national and colonial questions'
+                ],
+                historicalContext: 'Compiled during the building of the USSR, addressing national issues in the former Russian Empire and colonial questions worldwide.',
+                significance: 'Provided the theoretical basis for Soviet nationalities policy and influenced anti-colonial movements in the Third World.'
+            }
+        ];
+
+        // Configuration
+        const CONFIG = {
+            CONTACT_EMAIL: 'africacommunist1@gmail.com',
+            CONTACT_PHONE: '+256700400040',
+            YOUTUBE_CHANNEL: 'https://youtube.com/@communistleagueofugandaclu',
+            LOCATION: {
+                lat: 0.3136,
+                lng: 32.5811,
+                place: 'Kampala, Uganda'
+            }
+        };
+
+        // State management
+        let currentPage = 'home';
+        let lastScrollY = window.scrollY;
+        let navHidden = false;
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderReadingList();
+           
+            // Setup scroll-based navigation hide/show
+            window.addEventListener('scroll', handleScroll);
+           
+            // Set initial page
+            setCurrentPage('home');
+        });
+
+        // Navigation functions
+        function setCurrentPage(page, fromMobile = false) {
+            // Hide all pages
+            document.getElementById('homePage').style.display = 'none';
+            document.getElementById('aboutPage').style.display = 'none';
+            document.getElementById('readingPage').style.display = 'none';
+            document.getElementById('contactPage').style.display = 'none';
+           
+            // Show selected page
+            document.getElementById(page + 'Page').style.display = 'block';
+            currentPage = page;
+           
+            // Close mobile menu if open
+            document.getElementById('mobileMenu').classList.remove('active');
+           
+            // Scroll to top of page
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+           
+            // Handle navigation visibility based on mobile
+            if (fromMobile) {
+                hideNavigation();
+            } else {
+                showNavigation();
+            }
+           
+            // Update active navigation link
+            updateActiveNavLink(page);
+        }
+
+        function updateActiveNavLink(page) {
+            // Remove active class from all nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.style.backgroundColor = '';
+                link.style.boxShadow = '';
+            });
+           
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.style.backgroundColor = '';
+            });
+           
+            // Add active class to current page link
+            const activeLink = document.querySelector(`.nav-link[onclick*="${page}"]`);
+            const mobileLink = document.querySelector(`.mobile-nav-link[onclick*="${page}"]`);
+           
+            if (activeLink) {
+                activeLink.style.backgroundColor = 'rgba(255, 255, 255, 0.2)';
+                activeLink.style.boxShadow = 'inset 0 2px 4px rgba(0,0,0,0.1)';
+            }
+           
+            if (mobileLink) {
+                mobileLink.style.backgroundColor = 'var(--dark-red)';
+            }
+        }
+
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('active');
+        }
+
+        // Scroll handling for navigation
+        function handleScroll() {
+            const currentScrollY = window.scrollY;
+           
+            if (currentScrollY > lastScrollY && currentScrollY > 100) {
+                // Scrolling down, hide nav
+                hideNavigation();
+            } else if (currentScrollY < lastScrollY || currentScrollY <= 100) {
+                // Scrolling up or at top, show nav
+                showNavigation();
+            }
+           
+            lastScrollY = currentScrollY;
+        }
+
+        function hideNavigation() {
+            if (!navHidden) {
+                document.getElementById('mainNav').classList.add('nav-hidden');
+                navHidden = true;
+            }
+        }
+
+        function showNavigation() {
+            if (navHidden) {
+                document.getElementById('mainNav').classList.remove('nav-hidden');
+                navHidden = false;
+            }
+        }
+
+        // Reading list functions
+        function renderReadingList() {
+            const readingListContainer = document.getElementById('readingList');
+            readingListContainer.innerHTML = '';
+           
+            READING_LIST.forEach(book => {
+                const bookElement = document.createElement('div');
+                bookElement.className = 'book-card';
+                bookElement.dataset.id = book.id;
+               
+                // Create key concepts list
+                let conceptsList = '';
+                if (book.keyConcepts) {
+                    conceptsList = '<ul>';
+                    book.keyConcepts.forEach(concept => {
+                        conceptsList += `<li>${concept}</li>`;
+                    });
+                    conceptsList += '</ul>';
+                }
+               
+                const pdfFileName = PDF_DOCUMENTS[book.id];
+                const externalUrl = EXTERNAL_PDF_URLS[book.title];
+               
+                bookElement.innerHTML = `
+                    <h3>${book.title}</h3>
+                    <p class="book-author">by ${book.author}</p>
+                    <p class="book-description">${book.description}</p>
+                    <div class="book-details">
+                        <h4>Key Concepts:</h4>
+                        ${conceptsList}
+                        <h4>Historical Context:</h4>
+                        <p>${book.historicalContext}</p>
+                        <h4>Significance:</h4>
+                        <p>${book.significance}</p>
+                    </div>
+                    <div class="member-badge">
+                        <span class="badge" onclick="openPDF('${book.id}', '${book.title}')">
+                            <i class="fas fa-book-open"></i> Member Access
+                        </span>
+                        <div class="pdf-links">
+                            <a href="${externalUrl}" class="pdf-link" target="_blank" onclick="event.stopPropagation()">
+                                <i class="fas fa-external-link-alt"></i> Read Online
+                            </a>
+                            <a href="#" class="pdf-link" onclick="downloadPDF('${book.id}', '${book.title}'); return false;">
+                                <i class="fas fa-download"></i> Download PDF
+                            </a>
+                        </div>
+                    </div>
+                `;
+                readingListContainer.appendChild(bookElement);
+            });
+        }
+
+        function filterReadingList() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const bookCards = document.querySelectorAll('.book-card');
+           
+            bookCards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const author = card.querySelector('.book-author').textContent.toLowerCase();
+               
+                if (title.includes(searchTerm) || author.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function openPDF(bookId, bookTitle) {
+            const externalUrl = EXTERNAL_PDF_URLS[bookTitle];
+            if (externalUrl) {
+                window.open(externalUrl, '_blank');
+                showToast(`Opening ${bookTitle} for online reading...`, 'success');
+            } else {
+                showToast(`Online version of ${bookTitle} is not available. Please use the download option.`, 'error');
+            }
+        }
+
+        function downloadPDF(bookId, bookTitle) {
+            const pdfFileName = PDF_DOCUMENTS[bookId];
+            if (pdfFileName) {
+                // Create a download link with the PDF filename
+                const link = document.createElement('a');
+                
+                // In a real implementation, this would point to the actual PDF file
+                // For now, we'll create a dummy URL to simulate the download
+                const blob = new Blob(['This is a simulated PDF download for ' + bookTitle], { type: 'application/pdf' });
+                const url = window.URL.createObjectURL(blob);
+                
+                link.href = url;
+                link.download = pdfFileName;
+                link.click();
+                
+                // Clean up
+                window.URL.revokeObjectURL(url);
+                
+                showToast(`Downloading ${bookTitle} (${pdfFileName})...`, 'success');
+            } else {
+                showToast(`PDF for ${bookTitle} is not available.`, 'error');
+            }
+        }
+
+        // Donation functions
+        function donateAmount(amount) {
+            // Update all amount buttons
+            document.querySelectorAll('.amount-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Activate the clicked button
+            event.target.classList.add('active');
+            
+            // In a real implementation, this would redirect to PayPal with the amount
+            // For now, show a message
+            showToast(`Thank you for your donation of $${amount}!`, 'success');
+            
+            // Simulate redirect to PayPal with amount
+            setTimeout(() => {
+                // window.location.href = `https://www.paypal.com/paypalme/hubaibtwalha?amount=${amount}`;
+                // For demo, just show another toast
+                showToast(`Redirecting to PayPal to donate $${amount}...`, 'success');
+            }, 1000);
+        }
+
+        function donateCustomAmount() {
+            const amount = prompt('Enter custom donation amount (in USD):');
+            if (amount && !isNaN(amount) && amount > 0) {
+                showToast(`Thank you for your custom donation of $${amount}!`, 'success');
+                setTimeout(() => {
+                    showToast(`Redirecting to PayPal to donate $${amount}...`, 'success');
+                }, 1000);
+            } else if (amount !== null) {
+                showToast('Please enter a valid amount', 'error');
+            }
+        }
+
+        // Contact form function
+        function handleContactSubmit(event) {
+            event.preventDefault();
+           
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const message = document.getElementById('contactMessage').value;
+            const submitBtn = document.getElementById('contactSubmitBtn');
+           
+            // Show loading state
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<span class="spinner"></span> Sending...';
+            submitBtn.disabled = true;
+           
+            // Send email using mailto link
+            const subject = `Message from ${name} - Communist League of Uganda`;
+            const body = `Message from: ${name} (${email})\n\n${message}\n\n---\nSent from Communist League of Uganda Website`;
+            const mailtoLink = `mailto:${CONFIG.CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+           
+            // Open email client
+            window.location.href = mailtoLink;
+           
+            // Show success message after a delay
+            setTimeout(() => {
+                showToast('Message sent successfully! We will respond soon.', 'success');
+               
+                // Reset form
+                document.getElementById('contactName').value = '';
+                document.getElementById('contactEmail').value = '';
+                document.getElementById('contactMessage').value = '';
+               
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 1000);
+        }
+
+        // Location function
+        function openLocation() {
+            const { lat, lng, place } = CONFIG.LOCATION;
+            const googleMapsUrl = `https://www.google.com/maps?q=${lat},${lng}&hl=en&t=m&z=15`;
+            window.open(googleMapsUrl, '_blank');
+            showToast(`Opening location of ${place} in Google Maps...`, 'success');
+        }
+
+        // Toast notification function
+        function showToast(message, type) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast ' + type;
+            toast.classList.add('show');
+           
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
